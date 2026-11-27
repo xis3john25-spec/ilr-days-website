@@ -23,19 +23,22 @@ calculator, guides, and the pages Apple needs.
 | Guides | `src/pages/guides/` and the list in `src/lib/site.js` |
 | Colours and layout | `src/styles/global.css` |
 
-## When you have a domain
+## Live address, search engines and links
 
-1. Deploy to Vercel (`vercel.json` is ready) and add the domain.
-2. Set the environment variable `PUBLIC_SITE_URL` to `https://yourdomain`.
-   Canonical links, the sitemap, robots.txt and llms.txt all follow it.
-   Without it they point to localhost, so set it before going live.
-3. Add the site to Google Search Console and Bing Webmaster Tools and submit
+The site is live at `https://ilr-days.vercel.app` (set in `astro.config.mjs`).
+
+1. Add the site to Google Search Console and Bing Webmaster Tools and submit
    `/sitemap.xml`. Bing matters because ChatGPT search uses its results.
-4. In the app's `.env` set `EXPO_PUBLIC_PRIVACY_URL=https://yourdomain/privacy`
-   and `EXPO_PUBLIC_TERMS_URL=https://yourdomain/terms`.
-5. In App Store Connect set the privacy policy URL and support URL
-   (`/support`), and put the privacy and terms links in the description.
-6. In Google Cloud (OAuth consent screen) add the home page, privacy and terms.
+2. The app links to `/privacy` and `/terms` (`ILR-Days-App/src/config.js`).
+   Its paywall and sign-in screen show Apple's standard licence agreement, so
+   leave `EXPO_PUBLIC_TERMS_URL` empty.
+3. In App Store Connect set the privacy policy URL and support URL
+   (`/support`), and put the privacy policy and Apple licence agreement links
+   in the description.
+4. In Google Cloud (OAuth consent screen) add the home page, privacy and terms.
+
+With your own domain, set `PUBLIC_SITE_URL` to `https://yourdomain` in Vercel
+and update the two addresses in the app.
 
 ## When Apple approves the app
 
