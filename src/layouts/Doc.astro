@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+const { title, heading, description, intro, crumbs, schema = [], noindex = false } = Astro.props;
+---
+
+<Base title={title} description={description} crumbs={crumbs} schema={schema} noindex={noindex}>
+  <div class="page-head">
+    <div class="wrap narrow">
+      {crumbs?.length > 1 && (
+        <p class="crumbs"><a href="/">Home</a> / <a href={crumbs[0][1]}>{crumbs[0][0]}</a></p>
+      )}
+      <h1>{heading}</h1>
+      {intro && <p>{intro}</p>}
+    </div>
+  </div>
+  <article class="wrap narrow prose"><slot /></article>
+</Base>

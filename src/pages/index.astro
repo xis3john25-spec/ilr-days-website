@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Phone from '../components/Phone.astro';
+import StoreButton from '../components/StoreButton.astro';
+import Faq from '../components/Faq.astro';
+import { faqSchema } from '../lib/schema';
+import { PRICES, GUIDES, RULES_CHECKED } from '../lib/site';
+
+const faqs = [
+  { q: 'What is ILR Days?', a: 'ILR Days is an iPhone app that records your trips and counts your days outside the UK for Indefinite Leave to Remain (ILR) and British citizenship. It shows the highest total in any rolling 12 months, your estimated ILR date and the earliest date you could apply.' },
+  { q: 'How many days can I spend outside the UK for ILR?', a: 'For routes covered by Appendix Continuous Residence, you must not have been outside the UK for more than 180 days in any 12-month period, subject to exceptions. Some routes have different rules, so check the one for your visa on GOV.UK.' },
+  { q: 'Do the days I leave and return count as absences?', a: 'ILR Days counts only whole days outside the UK, so the departure and return days are not counted. Home Office guidance states this for citizenship applications.' },
+  { q: 'Is ILR Days free?', a: `Yes. Recording trips and seeing your absence counts is free. Premium adds the trip simulator, the old and new rules comparison, PDF export and widgets, for ${PRICES.yearly} a year with a ${PRICES.trialDays}-day free trial, or ${PRICES.lifetime} once. Prices differ outside the UK.` },
+  { q: 'Do I need an account?', a: 'No. You can use ILR Days as a guest and your trips stay on your iPhone. Sign in with Apple or Google only if you want a cloud backup.' },
+  { q: 'Is ILR Days an official Home Office app?', a: 'No. ILR Days is independent and not affiliated with the Home Office. Its results are estimates and not legal advice.' },
+];
+
+const milestones = [
+  ['Day one', 'Your visa starts', 'Enter your start date. ILR Days sets out your 5-year qualifying period.'],
+  ['Year 1 to 5', 'Every trip, counted', 'Add a trip in a few taps. Your rolling 12-month total updates straight away.'],
+  ['28 days early', 'Your window opens', 'See the earliest date you could usually apply for ILR.'],
+  ['ILR', 'Settlement', 'Export a clean travel history to check your application against.'],
+  ['12 months later', 'Citizenship', 'Keep an eye on the 450-day and 90-day limits for naturalisation.'],
+];
+---
+
+<Base
+  title="ILR Days: UK ILR Absence Tracker and 180-Day Calculator"
+  description="Track your days outside the UK for ILR and British citizenship. Check the 180-day rule, plan trips before you book and see your earliest application date."
+  schema={[faqSchema(faqs)]}
+  dark
+>
+  <section class="hero">
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="sun"></div>
+      <svg class="land" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3550"/><stop offset="1" stop-color="#061427"/></linearGradient>
+          <linearGradient id="road" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2ff0c8"/><stop offset="1" stop-color="#ffe39a"/></linearGradient>
+        </defs>
+        <path class="far" d="M0 250 C240 150 420 170 640 245 C690 262 750 262 800 245 C1010 165 1200 140 1440 215 V520 H0Z"/>
+        <path fill="url(#hill)" d="M0 330 C260 235 520 250 720 270 C940 292 1180 230 1440 300 V520 H0Z"/>
+        <path class="road" pathLength="1" d="M720 268 C700 290 850 300 860 335 C875 385 560 390 590 440 C610 480 760 495 720 540"/>
+      </svg>
+    </div>
+
+    <div class="wrap hero-copy">
+      <p class="eyebrow">For ILR and British citizenship</p>
+      <h1>Every day abroad,<br /><em>counted.</em></h1>
+      <p class="lead">
+        ILR Days tracks your time outside the UK, checks the 180-day rule across any 12 months and shows how close you
+        are to settlement.
+      </p>
+      <div class="actions">
+        <a class="btn btn-sun" href="/calculator">Try the free calculator</a>
+        <StoreButton />
+      </div>
+      <ul class="ticks">
+        <li>No account needed</li>
+        <li>Guest trips stay on your iPhone</li>
+        <li>No ads</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <Phone screen="plan" label="Plan a trip" />
+      <Phone screen="home" label="Your countdown" />
+      <Phone screen="widget" label="Widgets" />
+    </div>
+    <p class="sample">App screens show sample data.</p>
+  </section>
+
+  <section class="band night">
+    <div class="wrap stats">
+      <div class="reveal"><strong>180</strong><span>days away, at most, in any 12 months for many ILR routes</span></div>
+      <div class="reveal"><strong>450</strong><span>days away, at most, in the 5 years before most citizenship applications</span></div>
+      <div class="reveal"><strong>90</strong><span>days away, at most, in the final 12 months before applying for citizenship</span></div>
+    </div>
+    <p class="wrap note">Limits depend on your route. Checked on GOV.UK on {RULES_CHECKED.text}. <a href="/guides/180-day-rule">Read how they work</a>.</p>
+  </section>
+
+  <section class="journey" id="journey">
+    <div class="wrap narrow">
+      <h2 class="reveal">The road to settlement</h2>
+      <p class="sub reveal">Years of travel are hard to remember. Keep the record as you go.</p>
+      <ol class="road-list">
+        <li class="track" aria-hidden="true"><span></span></li>
+        {milestones.map(([when, title, body]) => (
+          <li class="stop reveal">
+            <small>{when}</small>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2 class="reveal">Know before you book</h2>
+      <p class="sub reveal">Everything is built around one question: will this affect my application?</p>
+      <div class="bento">
+        <article class="tile wide reveal">
+          <h3>Rolling 12-month check</h3>
+          <p>A calendar year total can hide a problem. ILR Days checks every 12-month window and marks it safe, watch or over limit.</p>
+          <div class="meter-demo" aria-hidden="true">
+            {[22, 35, 30, 48, 41, 66, 58, 52, 71, 63, 45, 38].map((h) => <i style={`--h:${h}%`}></i>)}
+            <b>180 day limit</b>
+          </div>
+        </article>
+        <article class="tile dark reveal">
+          <span class="pill">Premium</span>
+          <h3>Trip simulator</h3>
+          <p>Pick a destination and dates. See your totals before and after, without adding the trip to your history.</p>
+          <p class="bignum">42 → 63</p>
+        </article>
+        <article class="tile reveal">
+          <h3>Citizenship limits</h3>
+          <p>Your days away in the last 5 years and the last 12 months, next to your ILR total.</p>
+        </article>
+        <article class="tile reveal">
+          <span class="pill">Premium</span>
+          <h3>PDF travel history</h3>
+          <p>Export dates, countries and day counts as a PDF or CSV, or copy them to paste into a form.</p>
+        </article>
+        <article class="tile reveal">
+          <span class="pill">Premium</span>
+          <h3>Widgets</h3>
+          <p>Your ILR countdown on the Home Screen and Lock Screen.</p>
+        </article>
+        <article class="tile reveal">
+          <span class="pill">Premium</span>
+          <h3>Old and new rules</h3>
+          <p>An estimate comparing the 5-year date with proposed longer routes. The proposals are still changing, so <a href="/guides/earned-settlement">check the latest</a>.</p>
+        </article>
+        <article class="tile wide mint reveal">
+          <h3>Your travel history is yours</h3>
+          <p>Use ILR Days as a guest and your trips stay on your iPhone. Sign in only if you want a backup, and delete your account inside the app whenever you like.</p>
+          <a class="more" href="/privacy">Read the privacy policy</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-strip">
+    <div class="wrap">
+      <h2 class="reveal">Start free</h2>
+      <p class="sub reveal">Trip tracking and absence counts cost nothing.</p>
+      <div class="plans">
+        <div class="plan reveal"><h3>Free</h3><p class="price">£0</p><p>Trips, absence counts, ILR countdown</p></div>
+        <div class="plan best reveal"><h3>Premium yearly</h3><p class="price">{PRICES.yearly}<small>/year</small></p><p>{PRICES.trialDays}-day free trial, then renews yearly until cancelled</p></div>
+        <div class="plan reveal"><h3>Lifetime</h3><p class="price">{PRICES.lifetime}</p><p>One payment, Premium for good</p></div>
+      </div>
+      <p class="center"><a class="btn btn-teal" href="/pricing">Compare plans</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2 class="reveal">Questions people ask</h2>
+      <Faq items={faqs} />
+      <h3 class="guides-title">Guides</h3>
+      <ul class="linklist">
+        {GUIDES.map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="sun low" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="reveal">Arrive at your application prepared</h2>
+      <p class="reveal">Check your days now. It takes a minute.</p>
+      <div class="actions reveal"><a class="btn btn-sun" href="/calculator">Open the calculator</a><StoreButton /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // The path fills as the journey section scrolls past.
+  const list = document.querySelector('.road-list');
+  const fill = list?.querySelector('.track span');
+  if (list && fill) {
+    const paint = () => {
+      const box = list.getBoundingClientRect();
+      const done = Math.min(Math.max((window.innerHeight * 0.65 - box.top) / box.height, 0), 1);
+      fill.style.transform = `scaleY(${done})`;
+    };
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+  }
+</script>

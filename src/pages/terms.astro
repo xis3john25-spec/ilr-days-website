@@ -1,0 +1,58 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { SITE, UPDATED, PRICES } from '../lib/site';
+---
+
+<Doc
+  title="Terms of Use | ILR Days"
+  heading="Terms of use"
+  description="The terms for using the ILR Days app and website, including subscriptions, the free trial, refunds and the limits of the estimates."
+  intro={`Last updated ${UPDATED.text}`}
+  crumbs={[['Terms of use', '/terms']]}
+>
+  <h2>1. Agreement</h2>
+  <p>These terms apply to the ILR Days app and website, run by {SITE.owner}, based in {SITE.country}. By using them you agree to these terms. For the app, Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Standard End User License Agreement</a> also applies. If you do not agree, do not use ILR Days.</p>
+
+  <h2>2. Not legal or immigration advice</h2>
+  <ul>
+    <li>ILR Days is not affiliated with, or endorsed by, the Home Office or any government body.</li>
+    <li>All counts, dates and comparisons are estimates based on what you enter and on simplified rules.</li>
+    <li>Rules differ between routes, have exceptions and change. Proposed rules may never take effect or may change.</li>
+    <li>Check your dates against your travel records and the current rules on GOV.UK, or ask a regulated immigration adviser, before you travel or apply.</li>
+  </ul>
+
+  <h2>3. Your responsibilities</h2>
+  <p>You are responsible for the accuracy of what you enter, for decisions you make and applications you submit, and for keeping your device and sign-in secure. Do not misuse the service, try to access other people's data, disrupt our servers or copy the app.</p>
+
+  <h2>4. Accounts and backup</h2>
+  <p>You can use the app as a guest. Signing in with Apple or Google enables a cloud backup. A backup is a convenience, not a guaranteed archive, so keep your own copies of important records. You can delete your account at any time in the app.</p>
+
+  <h2>5. Premium, free trial and payment</h2>
+  <ul>
+    <li>Premium yearly is {PRICES.yearly} per year in the UK. Premium lifetime is a one-time {PRICES.lifetime}. The App Store shows the price in your country before you buy.</li>
+    <li>Eligible new subscribers to the yearly plan get a {PRICES.trialDays}-day free trial. When it ends, the yearly price is charged unless you cancel at least 24 hours before.</li>
+    <li>Payment is charged to your Apple account at confirmation of purchase, or at the end of a trial.</li>
+    <li>The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within the 24 hours before the period ends.</li>
+    <li>Manage or cancel in iPhone Settings, under your name, then Subscriptions. Deleting the app or your account does not cancel it.</li>
+    <li>“Lifetime” means for the life of the ILR Days app on the App Store, for the Apple account that bought it.</li>
+    <li>Apple handles refunds. Request one at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</li>
+  </ul>
+
+  <h2>6. Ownership</h2>
+  <p>The app, website, design and content belong to {SITE.owner} or their licensors. Your travel data belongs to you. You give us permission to store and process it only to provide the service.</p>
+
+  <h2>7. Availability and changes</h2>
+  <p>We may change, improve or stop features. We do not promise the service will always be available or free of errors.</p>
+
+  <h2>8. Liability</h2>
+  <p>To the extent the law allows, ILR Days is provided “as is”, and we are not liable for indirect or consequential loss, including a refused or delayed immigration application, lost fees or travel costs, arising from reliance on the estimates. Our total liability is limited to the amount you paid for ILR Days in the 12 months before the claim. Nothing in these terms limits liability that cannot be limited by law, or removes your rights as a consumer where you live.</p>
+
+  <h2>9. Ending use</h2>
+  <p>You can stop using ILR Days at any time. We may suspend access if these terms are seriously broken.</p>
+
+  <h2>10. Law</h2>
+  <p>These terms are governed by the laws of {SITE.country}. Consumers keep the protection of the mandatory laws of the country they live in and may bring claims there.</p>
+
+  <h2>11. Changes and contact</h2>
+  <p>We may update these terms and will change the date above. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={`tel:${SITE.phoneLink}`}>{SITE.phone}</a>.</p>
+</Doc>

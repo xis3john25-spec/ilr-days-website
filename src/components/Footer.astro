@@ -1,0 +1,38 @@
+---
+import { SITE, GUIDES } from '../lib/site';
+---
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="/"><img src="/icon-96.png" alt="" width="34" height="34" /><span>{SITE.name}</span></a>
+      <p>{SITE.tagline} for iPhone.</p>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <a href="/">Home</a>
+      <a href="/calculator">Free absence calculator</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/about">About</a>
+    </nav>
+    <nav aria-label="Guides">
+      <h2>Guides</h2>
+      {GUIDES.map((g) => <a href={`/guides/${g.slug}`}>{g.title}</a>)}
+    </nav>
+    <nav aria-label="Help and legal">
+      <h2>Help and legal</h2>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of use</a>
+      <a href="/delete-account">Delete your account</a>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>
+      ILR Days is not affiliated with, or endorsed by, the Home Office or the UK government. Results are estimates, not
+      legal or immigration advice. Check the current rules on GOV.UK or ask a regulated immigration adviser.
+    </p>
+    <p>© 2026 {SITE.name}. Apple and iPhone are trademarks of Apple Inc.</p>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+import Doc from '../layouts/Doc.astro';
+import Faq from '../components/Faq.astro';
+import { faqSchema } from '../lib/schema';
+import { SITE } from '../lib/site';
+
+const faqs = [
+  { q: 'How do I add a trip?', a: 'Tap Add trip on the Home screen, choose the country, then pick the date you left the UK and the date you returned.' },
+  { q: 'Why is my day count lower than I expected?', a: 'Only whole days outside the UK are counted, so the day you leave and the day you return are not included. Future trips are added as you travel.' },
+  { q: 'How do I restore Premium?', a: 'Open the Premium screen and tap Restore, using the same Apple account you bought with.' },
+  { q: 'How do I cancel my subscription?', a: 'On your iPhone open Settings, tap your name, then Subscriptions, choose ILR Days and cancel.' },
+  { q: 'How do I get a refund?', a: 'Apple handles refunds. Go to reportaproblem.apple.com.' },
+  { q: 'How do I back up my trips?', a: 'Sign in with Apple or Google. Guest trips are kept only on your iPhone.' },
+  { q: 'How do I add the widget?', a: 'Touch and hold your Home Screen, choose to add a widget, search for ILR Days and pick a size. Widgets are a Premium feature. Open the app once if the widget is empty.' },
+  { q: 'How do I stop reminders?', a: 'In the app go to More and switch Notifications off, or change it in iPhone Settings.' },
+  { q: 'How do I delete my account?', a: 'In the app go to More and tap Delete account.' },
+];
+---
+
+<Doc
+  title="Support and Contact | ILR Days"
+  heading="Support"
+  description="Get help with ILR Days: trips, day counts, Premium, restore, cancellation, widgets and account deletion."
+  intro="Email us and we will help."
+  crumbs={[['Support', '/support']]}
+  schema={[faqSchema(faqs)]}
+>
+  <div class="answer">
+    <p><strong>Email:</strong> <a href={`mailto:${SITE.email}?subject=ILR%20Days%20support`}>{SITE.email}</a><br /><strong>Phone:</strong> <a href={`tel:${SITE.phoneLink}`}>{SITE.phone}</a></p>
+    <p>Tell us your iPhone model, iOS version and what happened. Please do not send passport numbers or other identity documents.</p>
+  </div>
+  <h2>Common questions</h2>
+  <Faq items={faqs} />
+  <p style="margin-top: 28px">We cannot give immigration advice. For that, use GOV.UK or a regulated immigration adviser.</p>
+</Doc>

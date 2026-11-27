@@ -1,0 +1,78 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { SITE, UPDATED } from '../lib/site';
+---
+
+<Doc
+  title="Privacy Policy | ILR Days"
+  heading="Privacy policy"
+  description="What data the ILR Days app and website handle, why, where it goes, how long it is kept and how to delete it."
+  intro={`Last updated ${UPDATED.text}`}
+  crumbs={[['Privacy policy', '/privacy']]}
+>
+  <div class="answer">
+    <p><strong>In short:</strong> as a guest, your trips stay on your iPhone. If you sign in with Apple or Google, a backup of your trips is stored on our server. We do not sell your data, show ads or track you across other apps and websites.</p>
+  </div>
+
+  <h2>1. Who we are</h2>
+  <p>ILR Days (the app and this website) is run by {SITE.owner}, based in {SITE.country}, who is responsible for your personal data.</p>
+  <p>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />Phone: <a href={`tel:${SITE.phoneLink}`}>{SITE.phone}</a></p>
+
+  <h2>2. Data stored on your iPhone</h2>
+  <p>The app keeps your name (if you enter it), visa route, visa start date, trips (country, dates, reason and notes), settings and Premium status on your device. Widgets read a summary of this on the same device. PDF and CSV exports are created on your device, and are shared only where you choose to send them.</p>
+
+  <h2>3. Data sent off your iPhone</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>When</th><th>Data</th><th>Why</th></tr>
+      <tr><td>You use the app as a guest</td><td>An anonymous account identifier. Your trips are not uploaded.</td><td>To run sign-in</td></tr>
+      <tr><td>You sign in with Apple or Google</td><td>Name and email address as provided by Apple or Google (Apple lets you hide your email), and an account identifier</td><td>To create and secure your account</td></tr>
+      <tr><td>You are signed in (backup)</td><td>Your name, full name, visa route, start date and trips, including reasons and notes</td><td>To back up and restore your data</td></tr>
+      <tr><td>You view, buy or restore Premium</td><td>A customer identifier, purchase and subscription history, and basic device information. We receive the subscription status. We never receive your card details.</td><td>To provide and restore Premium</td></tr>
+      <tr><td>The app or website contacts a server</td><td>Technical data such as IP address, time and device or browser type</td><td>To deliver the service, keep it secure and limit abuse</td></tr>
+      <tr><td>You contact us</td><td>Your message and contact details</td><td>To answer you</td></tr>
+    </table>
+  </div>
+  <p>Free text such as notes is included in your backup, so avoid writing sensitive information there.</p>
+
+  <h2>4. Companies that process data for us</h2>
+  <ul>
+    <li><strong>Google (Firebase Authentication)</strong>: sign-in and account identifiers. Also Google Sign-In if you choose it.</li>
+    <li><strong>Apple</strong>: Sign in with Apple, payments, subscriptions and app distribution.</li>
+    <li><strong>RevenueCat</strong>: managing purchases and subscription status.</li>
+    <li><strong>Vercel</strong>: hosting our server.</li>
+    <li><strong>MongoDB</strong>: the database that holds backups and subscription status.</li>
+  </ul>
+  <p>These companies may process data in countries outside yours, including outside the UK, under their own data protection terms and safeguards. We may also disclose data if the law requires it. We do not sell personal data or share it for advertising.</p>
+
+  <h2>5. Notifications</h2>
+  <p>Reminders are scheduled by your iPhone itself. We do not collect a push token or send notifications from our server. You can turn them off in the app under More, or in iPhone Settings.</p>
+
+  <h2>6. This website</h2>
+  <p>This website sets no cookies and uses no analytics or advertising tools. The calculator runs in your browser. The dates you enter are saved in your browser's local storage so they remain on your next visit. They are not sent to us. Use Clear all, or clear your browser data, to remove them.</p>
+
+  <h2>7. Legal bases</h2>
+  <p>Where UK or EU data protection law applies, we use your data to provide the service you ask for (contract), to keep it secure and answer you (legitimate interests), to meet legal duties, and with your consent where it is needed, such as for notifications. Where Indian data protection law applies, we process your data on the basis of your consent or another ground that law allows.</p>
+
+  <h2>8. How long we keep it</h2>
+  <ul>
+    <li>Data on your iPhone stays until you delete it, reset the app or remove the app.</li>
+    <li>Account and backup data stays until you delete your account or ask us to delete it.</li>
+    <li>Apple, RevenueCat and our other providers may keep purchase records and technical logs for as long as their terms and the law require.</li>
+  </ul>
+
+  <h2>9. Deleting your data</h2>
+  <p>In the app, go to More and tap Delete account. This removes your account, cloud backup and the subscription record on our server. See <a href="/delete-account">delete your account</a>. Deleting does not cancel a subscription: cancel that in your Apple account. To have purchase records we or RevenueCat hold removed, including records made while you were a guest, email us.</p>
+
+  <h2>10. Your rights</h2>
+  <p>Depending on where you live, you can ask for a copy of your data, correct it, delete it, restrict or object to its use, receive it in a portable form and withdraw consent. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We aim to reply within 30 days and may need to confirm your identity. You can also complain to your data protection authority; in the UK this is the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner's Office</a>.</p>
+
+  <h2>11. Security</h2>
+  <p>Data sent between the app and our server is encrypted, and the server checks your sign-in before giving access to a backup. No system is completely secure.</p>
+
+  <h2>12. Children</h2>
+  <p>ILR Days is not directed at children under 16. If you believe a child has given us data, email us and we will delete it.</p>
+
+  <h2>13. Changes</h2>
+  <p>We will update this page when our practices change and revise the date above. Significant changes will be highlighted in the app or on this site.</p>
+</Doc>

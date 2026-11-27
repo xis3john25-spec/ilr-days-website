@@ -1,0 +1,39 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { SITE } from '../lib/site';
+---
+
+<Doc
+  title="Delete Your Account | ILR Days"
+  heading="Delete your account"
+  description="How to delete your ILR Days account and cloud backup in the app, or by email."
+  crumbs={[['Delete your account', '/delete-account']]}
+>
+  <h2>In the app</h2>
+  <ol>
+    <li>Open ILR Days and go to <strong>More</strong>.</li>
+    <li>Tap <strong>Delete account</strong>.</li>
+    <li>If you signed in with Apple or Google, sign in once more to confirm.</li>
+  </ol>
+
+  <h2>If you cannot open the app</h2>
+  <p>Email <a href={`mailto:${SITE.email}?subject=Delete%20my%20ILR%20Days%20account`}>{SITE.email}</a> from your account's email address and ask us to delete your ILR Days account. If you used Apple's Hide My Email, tell us the private address shown in your Apple account settings. We aim to complete requests within 30 days.</p>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Your ILR Days account and sign-in record.</li>
+    <li>Your cloud backup: profile and trips.</li>
+    <li>The subscription status held on our server for your account.</li>
+  </ul>
+
+  <h2>What can remain</h2>
+  <ul>
+    <li>Apple and RevenueCat may keep purchase records. Email us to ask for records we control to be removed.</li>
+    <li>Providers may keep technical logs for a limited time under their own terms.</li>
+    <li>Data on a device that was not reset stays there until you reset or delete the app.</li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>Deleting your account does not cancel a subscription.</strong> Cancel it in iPhone Settings, under your name, then Subscriptions.</p>
+  </div>
+</Doc>

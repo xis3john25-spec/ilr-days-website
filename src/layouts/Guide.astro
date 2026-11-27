@@ -1,0 +1,50 @@
+---
+import Doc from './Doc.astro';
+import { GUIDES, RULES_CHECKED, SOURCES, SITE } from '../lib/site';
+
+const { slug, sources = [] } = Astro.props;
+const guide = GUIDES.find((g) => g.slug === slug);
+const url = new URL(`/guides/${slug}`, Astro.site).href;
+const schema = [{
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.description,
+  datePublished: RULES_CHECKED.iso,
+  dateModified: RULES_CHECKED.iso,
+  mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  image: new URL('/og-image.png', Astro.site).href,
+  inLanguage: 'en-GB',
+  citation: sources.map((s) => SOURCES[s].url),
+}];
+---
+
+<Doc
+  title={`${guide.title} | ILR Days`}
+  heading={guide.title}
+  description={guide.description}
+  intro={`Checked against official sources on ${RULES_CHECKED.text}. General information, not legal advice.`}
+  crumbs={[['Guides', '/guides'], [guide.title, `/guides/${slug}`]]}
+  schema={schema}
+>
+  <slot />
+
+  {sources.length > 0 && (
+    <Fragment>
+      <h2>Official sources</h2>
+      <ul>{sources.map((s) => <li><a href={SOURCES[s].url} rel="noopener">{SOURCES[s].title}</a></li>)}</ul>
+    </Fragment>
+  )}
+
+  <div class="cta-box">
+    <h3>Check your own dates</h3>
+    <p>Add your trips to the free calculator. Nothing is sent anywhere.</p>
+    <a class="btn btn-sun" href="/calculator">Open the calculator</a>
+  </div>
+
+  <h2>More guides</h2>
+  <ul class="linklist" style="padding-left: 0">
+    {GUIDES.filter((g) => g.slug !== slug).map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}</a></li>)}
+  </ul>
+</Doc>

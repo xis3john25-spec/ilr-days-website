@@ -1,0 +1,25 @@
+---
+import Doc from '../layouts/Doc.astro';
+import { SITE, RULES_CHECKED } from '../lib/site';
+---
+
+<Doc
+  title="About ILR Days and How We Count"
+  heading="About ILR Days"
+  description="What ILR Days is, who runs it, how it counts days outside the UK and how its information is checked."
+  crumbs={[['About', '/about']]}
+>
+  <p>ILR Days is an iPhone app for people living in the UK on a visa who need to keep an accurate record of travel before applying for Indefinite Leave to Remain and British citizenship.</p>
+  <h2>How we count</h2>
+  <ul>
+    <li>Only whole days outside the UK. Departure and return days are not counted.</li>
+    <li>A day is counted once, even if two entries cover it.</li>
+    <li>The ILR check looks at every rolling 365-day period.</li>
+    <li>Citizenship figures look back from today.</li>
+  </ul>
+  <p>The <a href="/calculator">free calculator</a> on this site uses the same method as the app.</p>
+  <h2>How our information is checked</h2>
+  <p>Guides link to GOV.UK sources and show the date they were checked, most recently {RULES_CHECKED.text}. If you spot something wrong or out of date, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <h2>Who runs it</h2>
+  <p>ILR Days is run by {SITE.owner}, based in {SITE.country}. It is independent and not affiliated with the Home Office. It does not give immigration advice.</p>
+</Doc>

@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { faqSchema } from '../lib/schema';
+import { PRICES } from '../lib/site';
+
+const rows = [
+  ['Record trips and edit them', true],
+  ['180-day and citizenship absence counts', true],
+  ['ILR countdown and earliest application date', true],
+  ['Optional cloud backup with Apple or Google sign-in', true],
+  ['Trip simulator', false],
+  ['Old and new rules comparison (estimate)', false],
+  ['PDF and CSV travel history export', false],
+  ['Home Screen and Lock Screen widgets', false],
+];
+const faqs = [
+  { q: 'How much does ILR Days cost?', a: `It is free to track trips. Premium is ${PRICES.yearly} a year with a ${PRICES.trialDays}-day free trial for eligible new subscribers, or ${PRICES.lifetime} as a one-time lifetime purchase. These are UK prices; the App Store shows the price in your country.` },
+  { q: 'What happens after the free trial?', a: 'The yearly subscription starts and renews each year until you cancel. Cancel at least 24 hours before the trial ends to avoid being charged.' },
+  { q: 'How do I cancel?', a: 'On your iPhone open Settings, tap your name, then Subscriptions, choose ILR Days and cancel. Deleting the app or your account does not cancel a subscription.' },
+  { q: 'I bought Premium before. How do I get it back?', a: 'Open the Premium screen in the app and tap Restore, signed in to the same Apple account you bought with.' },
+  { q: 'Can I get a refund?', a: 'Apple handles all payments and refunds. Ask at reportaproblem.apple.com.' },
+];
+---
+
+<Base
+  title="ILR Days Pricing: Free, Yearly and Lifetime"
+  description={`ILR Days is free to track UK absences. Premium costs ${PRICES.yearly} a year with a free trial, or ${PRICES.lifetime} once.`}
+  crumbs={[['Pricing', '/pricing']]}
+  schema={[faqSchema(faqs)]}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Pricing</h1>
+      <p>Counting your days is free. Premium adds planning, exports and widgets.</p>
+    </div>
+  </div>
+  <section style="padding-top: 24px">
+    <div class="wrap">
+      <div class="plans">
+        <div class="plan"><h2 style="font-size: 1.3rem">Free</h2><p class="price">£0</p><p>Everything you need to keep count.</p></div>
+        <div class="plan best"><h2 style="font-size: 1.3rem">Premium yearly</h2><p class="price">{PRICES.yearly}<small>/year</small></p><p>{PRICES.trialDays}-day free trial for eligible new subscribers. Renews yearly until cancelled.</p></div>
+        <div class="plan"><h2 style="font-size: 1.3rem">Premium lifetime</h2><p class="price">{PRICES.lifetime}</p><p>One payment. No renewal.</p></div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Feature</th><th>Free</th><th>Premium</th></tr>
+          {rows.map(([name, free]) => <tr><td>{name}</td><td>{free ? 'Yes' : 'No'}</td><td>Yes</td></tr>)}
+        </table>
+      </div>
+      <p>Prices shown are for the UK. Payment is taken by Apple from your Apple account. See the <a href="/terms">terms of use</a> and <a href="/privacy">privacy policy</a>.</p>
+    </div>
+    <div class="wrap narrow">
+      <h2 style="margin-top: 48px">Billing questions</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+</Base>

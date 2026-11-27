@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { faqSchema } from '../lib/schema';
+import { RULES_CHECKED, SOURCES } from '../lib/site';
+
+const faqs = [
+  { q: 'How does this ILR absence calculator work?', a: 'It takes each trip, counts the whole days you were outside the UK (not the day you left or the day you returned) and finds the 365-day period with the most absence days. It also totals the last 12 months, 3 years and 5 years.' },
+  { q: 'Are my dates sent anywhere?', a: 'No. The calculator runs in your browser. Your dates are saved only in this browser so they are still there when you come back, and Clear all removes them.' },
+  { q: 'Can I check a trip I have not taken yet?', a: 'Yes. Add the planned dates. The highest 12-month total includes future trips. The last 12 months, 3 years and 5 years count only days up to today.' },
+  { q: 'Can I rely on the result for my application?', a: 'Treat it as an estimate. Rules differ by route and have exceptions. Check your dates against your travel records and the current rules on GOV.UK, or ask a regulated immigration adviser.' },
+];
+---
+
+<Base
+  title="Free ILR Absence Calculator: 180-Day Rule Checker"
+  description="Free UK ILR absence calculator. Add your trips to check the 180 days in any 12 months rule, citizenship absence limits and your earliest ILR date. No sign-up."
+  crumbs={[['Calculator', '/calculator']]}
+  schema={[
+    {
+      '@type': 'WebApplication',
+      name: 'ILR absence calculator',
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+      isAccessibleForFree: true,
+    },
+    faqSchema(faqs),
+  ]}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>ILR absence calculator</h1>
+      <p>Add your trips to check the 180-day rule and citizenship limits. Free, no sign-up, and your dates stay in your browser.</p>
+    </div>
+  </div>
+
+  <section style="padding-top: 24px">
+    <div class="wrap calc">
+      <div class="panel">
+        <h2>1. Your trips</h2>
+        <div class="fields">
+          <div><label for="start">Visa start date (optional)</label><input id="start" type="date" min="1990-01-01" max="2060-12-31" /></div>
+        </div>
+        <form id="trip-form" novalidate>
+          <div class="fields">
+            <div><label for="leave">Date you left the UK</label><input id="leave" type="date" min="1990-01-01" max="2060-12-31" /></div>
+            <div><label for="back">Date you returned</label><input id="back" type="date" min="1990-01-01" max="2060-12-31" /></div>
+          </div>
+          <div class="fields">
+            <div><label for="where">Where to (optional)</label><input id="where" type="text" maxlength="60" placeholder="India" autocomplete="off" /></div>
+          </div>
+          <p class="error" id="error" role="alert"></p>
+          <button class="btn btn-teal" type="submit">Add trip</button>
+        </form>
+        <ul class="trip-list" id="trips"></ul>
+        <p><button class="linkbtn" id="clear" type="button" hidden>Clear all</button></p>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <h2>2. Your result</h2>
+        <noscript><p>Please turn on JavaScript to use the calculator.</p></noscript>
+        <div id="result"><p>Add your first trip to see your totals.</p></div>
+      </div>
+    </div>
+
+    <div class="wrap narrow prose">
+      <h2>What the numbers mean</h2>
+      <ul>
+        <li><strong>180 days in any 12 months:</strong> the usual limit for routes under <a href={SOURCES.continuous.url} rel="noopener">Appendix Continuous Residence</a>, subject to exceptions.</li>
+        <li><strong>450 days in 5 years and 90 in the last 12 months:</strong> <a href={SOURCES.citIlr.url} rel="noopener">citizenship with ILR</a>.</li>
+        <li><strong>270 days in 3 years and 90 in the last 12 months:</strong> <a href={SOURCES.citSpouse.url} rel="noopener">citizenship as the spouse of a British citizen</a>.</li>
+        <li><strong>Earliest application date:</strong> shown as 28 days before 5 years from your visa start. It does not apply to longer routes.</li>
+      </ul>
+      <p>Citizenship limits are measured back from the day your application is received. This page measures them back from today. Rules checked on {RULES_CHECKED.text}.</p>
+      <h2>Questions</h2>
+      <Faq items={faqs} />
+      <div class="cta-box">
+        <h3>Keep the record on your iPhone</h3>
+        <p>ILR Days keeps your trips, counts down to your ILR date and lets you test a trip before you book.</p>
+        <a class="btn btn-sun" href="/">See the app</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { summarise, daysCounted, diffDays, fmt, todayIso } from '../lib/absence.js';
+
+  type Trip = { leave: string; back: string; where: string };
+  const KEY = 'ilrdays-calculator';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const start = $<HTMLInputElement>('start');
+  const leave = $<HTMLInputElement>('leave');
+  const back = $<HTMLInputElement>('back');
+  const where = $<HTMLInputElement>('where');
+  const list = $('trips');
+  const result = $('result');
+  const error = $('error');
+  const clear = $<HTMLButtonElement>('clear');
+
+  const valid = (d: unknown): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= '1990-01-01' && d <= '2060-12-31';
+  const goodTrip = (t: Trip) => valid(t?.leave) && valid(t?.back) && t.back >= t.leave && diffDays(t.leave, t.back) <= 3660;
+
+  let trips: Trip[] = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (Array.isArray(saved.trips)) trips = saved.trips.filter(goodTrip);
+    if (valid(saved.start)) start.value = saved.start;
+  } catch { /* storage blocked: the calculator still works */ }
+
+  function el(tag: string, text = '', className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  const WORDS = { safe: 'Safe', watch: 'Watch', over: 'Over limit' } as const;
+  const COLOURS = { safe: '#23836a', watch: '#d69a42', over: '#c75c55' } as const;
+
+  function render() {
+    try { localStorage.setItem(KEY, JSON.stringify({ trips, start: start.value })); } catch { /* not saved */ }
+    clear.hidden = trips.length === 0;
+
+    list.replaceChildren(...trips.map((t, i) => {
+      const li = el('li');
+      const info = el('div');
+      const n = daysCounted(t);
+      info.append(el('strong', t.where || 'Trip'), el('small', `${fmt(t.leave)} to ${fmt(t.back)} · ${n} day${n === 1 ? '' : 's'} counted`));
+      const remove = el('button', 'Remove', 'linkbtn') as HTMLButtonElement;
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `Remove trip leaving ${fmt(t.leave)}`);
+      remove.onclick = () => { trips.splice(i, 1); render(); };
+      li.append(info, remove);
+      return li;
+    }));
+
+    const out: Node[] = [];
+    const s = summarise(trips, valid(start.value) ? start.value : null, todayIso());
+    if (s.ilrDate && s.applyFrom) {
+      const box = el('div', '', 'dates-out');
+      box.append(el('span', 'Earliest you could usually apply (5-year route)'), el('strong', fmt(s.applyFrom)), el('span', `5 years on ${fmt(s.ilrDate)}`));
+      out.push(box);
+    }
+    if (!trips.length) {
+      out.push(el('p', 'Add your first trip to see your totals.'));
+    } else {
+      for (const row of s.rows) {
+        const state = row.status as keyof typeof WORDS;
+        const div = el('div', '', 'result-row');
+        div.append(el('p', row.title));
+        const line = el('div', '', 'between');
+        line.append(el('strong', `${row.value} of ${row.limit}`), el('span', WORDS[state], `tag ${state}`));
+        const meter = el('div', '', 'meter');
+        const fill = el('span');
+        fill.style.width = `${Math.min((row.value / row.limit) * 100, 100)}%`;
+        fill.style.background = COLOURS[state];
+        meter.append(fill);
+        let note = row.left >= 0 ? `${row.left} days left under this limit` : `${-row.left} days over this limit`;
+        if (row.id === 'ilr' && s.worst.from && s.worst.to) note += ` · busiest period: ${fmt(s.worst.from)} to ${fmt(s.worst.to)}`;
+        div.append(line, meter, el('small', note));
+        out.push(div);
+      }
+      if (s.upcoming) out.push(el('p', `${s.upcoming} planned day${s.upcoming === 1 ? '' : 's'} in the future are included in the first total only.`));
+    }
+    result.replaceChildren(...out);
+  }
+
+  $('trip-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const trip = { leave: leave.value, back: back.value, where: where.value.trim() };
+    if (!trip.leave || !trip.back) error.textContent = 'Choose both dates.';
+    else if (trip.back < trip.leave) error.textContent = 'The return date is before the date you left.';
+    else if (!goodTrip(trip)) error.textContent = 'Please check the dates.';
+    else {
+      error.textContent = '';
+      trips = [...trips, trip].sort((a, b) => (a.leave < b.leave ? 1 : -1));
+      leave.value = back.value = where.value = '';
+      render();
+    }
+  });
+  leave.addEventListener('change', () => { back.min = leave.value || '1990-01-01'; });
+  start.addEventListener('change', render);
+  clear.addEventListener('click', () => { trips = []; start.value = ''; render(); });
+  render();
+</script>

@@ -1,0 +1,112 @@
+---
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, APP_STORE, PRICES } from '../lib/site';
+
+const { title, description = SITE.description, schema = [], crumbs = [], dark = false, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const base = Astro.site ?? new URL('http://localhost:4321');
+const url = (p) => new URL(p, base).href;
+const canonical = url(path);
+
+const graph = [
+  {
+    '@type': 'Organization',
+    '@id': url('/#org'),
+    name: SITE.name,
+    url: url('/'),
+    logo: url('/icon-512.png'),
+    email: SITE.email,
+  },
+  { '@type': 'WebSite', '@id': url('/#website'), name: SITE.name, url: url('/'), publisher: { '@id': url('/#org') }, inLanguage: 'en-GB' },
+  {
+    '@type': ['MobileApplication', 'SoftwareApplication'],
+    '@id': url('/#app'),
+    name: SITE.name,
+    description: SITE.description,
+    operatingSystem: 'iOS',
+    applicationCategory: 'UtilitiesApplication',
+    url: url('/'),
+    image: url('/icon-512.png'),
+    featureList: [
+      'Counts days outside the UK in any rolling 12 months',
+      'Shows days away for British citizenship limits',
+      'Estimated ILR date and earliest application date',
+      'Planned trip simulator (Premium)',
+      'PDF travel history export (Premium)',
+      'Home screen and lock screen widgets (Premium)',
+      'Works as a guest, with optional Apple or Google sign-in for backup',
+    ],
+    offers: [
+      { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'GBP' },
+      { '@type': 'Offer', name: 'Premium yearly', price: PRICES.yearly.slice(1), priceCurrency: 'GBP' },
+      { '@type': 'Offer', name: 'Premium lifetime', price: PRICES.lifetime.slice(1), priceCurrency: 'GBP' },
+    ],
+    ...(APP_STORE.live ? { downloadUrl: APP_STORE.url } : {}),
+    publisher: { '@id': url('/#org') },
+  },
+  ...(crumbs.length
+    ? [{
+        '@type': 'BreadcrumbList',
+        itemListElement: [['Home', '/'], ...crumbs].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(p) })),
+      }]
+    : []),
+  ...schema,
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#07182e" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={url('/og-image.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt" />
+    <script type="application/ld+json" set:html={ld} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class={dark ? 'dark-top' : ''}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            e.target.classList.add('in');
+            seen.unobserve(e.target);
+          }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach((el) => seen.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('in'));
+      }
+      const header = document.querySelector('header.site');
+      const onScroll = () => header?.classList.toggle('solid', window.scrollY > 24);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

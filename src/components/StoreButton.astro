@@ -1,0 +1,15 @@
+---
+import { APP_STORE } from '../lib/site';
+const Tag = APP_STORE.live ? 'a' : 'span';
+---
+
+<Tag class:list={['store', { soon: !APP_STORE.live }]} href={APP_STORE.live ? APP_STORE.url : undefined}>
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+    <rect x="6" y="2.5" width="12" height="19" rx="3"></rect>
+    <path d="M10.5 5h3" stroke-linecap="round"></path>
+  </svg>
+  <span>
+    <small>{APP_STORE.live ? 'Download on the' : 'Coming soon on the'}</small>
+    <strong>App Store</strong>
+  </span>
+</Tag>

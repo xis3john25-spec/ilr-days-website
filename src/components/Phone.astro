@@ -1,0 +1,80 @@
+---
+// iPhone frame (Dynamic Island, 9:41 status bar) with a drawn version of an app screen.
+// The numbers shown are sample data.
+const { screen = 'home', label } = Astro.props;
+---
+
+<figure class:list={['phone', `phone-${screen}`]}>
+  <div class="phone-screen" role="img" aria-label={label}>
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span class="signals"><i></i><b></b></span></div>
+
+    {screen === 'home' && (
+      <div class="app">
+        <div class="hello"><strong>Good morning, Asha</strong><em>Your immigration journey at a glance.</em></div>
+        <div class="hero-card">
+          <em>ILR eligibility</em>
+          <strong>839 days</strong>
+          <em>Estimated 15 Mar 2029</em>
+          <div class="bar"><span style="width:54%"></span></div>
+          <div class="between"><em>Year 3 of 5</em><em>~ 54% complete</em></div>
+          <u>You can apply from 15 Feb 2029</u>
+        </div>
+        <div class="card">
+          <strong class="head">Days outside the UK</strong>
+          <div class="row"><p><strong>Away in any 12 months</strong><em>42 of 180 days · For ILR</em></p><s class="safe">Safe</s></div>
+          <div class="row"><p><strong>Away in the last 5 years</strong><em>96 of 450 days · Passport</em></p><s class="safe">Safe</s></div>
+          <div class="row"><p><strong>Away in the last 12 months</strong><em>47 of 90 days · Passport</em></p><s class="watch">Watch</s></div>
+        </div>
+        <div class="card">
+          <strong class="head">Recent trips</strong>
+          <div class="row"><p><strong>India</strong><em>2 – 26 Oct 2026</em></p><strong>23 days</strong></div>
+          <div class="row"><p><strong>France</strong><em>14 – 19 Jun 2026</em></p><strong>4 days</strong></div>
+        </div>
+      </div>
+    )}
+
+    {screen === 'plan' && (
+      <div class="app">
+        <div class="hello"><strong class="big">Plan a trip</strong><em>See the impact before you book.</em></div>
+        <div class="card row"><p><em>Destination</em><strong>Japan</strong></p></div>
+        <div class="card two">
+          <p><em>Leave</em><strong>3 Apr</strong></p>
+          <p><em>Return</em><strong>25 Apr</strong></p>
+        </div>
+        <div class="card">
+          <div class="between"><strong>Duration</strong><s class="safe">21 days</s></div>
+          <div class="bar light"><span style="width:35%"></span></div>
+          <div class="chips"><i>1 week</i><i>2 weeks</i><i>1 month</i></div>
+        </div>
+        <div class="card result">
+          <strong class="head">Impact on your ILR limit</strong>
+          <div class="numbers"><p><em>Before</em><strong>42</strong></p><span>→</span><p><em>After</em><strong>63</strong></p></div>
+          <div class="bar light"><span style="width:35%"></span></div>
+          <em>63 of 180 days. You have plenty of room.</em>
+        </div>
+        <div class="app-button">Check impact</div>
+      </div>
+    )}
+
+    {screen === 'widget' && (
+      <div class="app home-screen">
+        <div class="widget small-widget">
+          <u>ILR Days</u>
+          <strong>839</strong>
+          <em>days to ILR</em>
+          <div class="bar"><span style="width:54%"></span></div>
+          <em><b class="dot"></b>42 of 180 days away</em>
+        </div>
+        <div class="widget">
+          <u>ILR Days</u>
+          <div class="between"><p><strong>839</strong><em>days to ILR</em></p><p class="right"><em>Apply from</em><em class="hi">15 Feb 2029</em></p></div>
+          <div class="bar"><span style="width:54%"></span></div>
+          <em><b class="dot"></b>Any 12 months: 42 of 180</em>
+        </div>
+        <div class="icons">{Array.from({ length: 12 }).map((_, i) => <i style={`--h:${(i * 47) % 360}`}></i>)}</div>
+      </div>
+    )}
+  </div>
+  {label && <figcaption>{label}</figcaption>}
+</figure>
