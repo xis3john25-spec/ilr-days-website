@@ -178,6 +178,7 @@ const faqs = [
       trips = [...trips, trip].sort((a, b) => (a.leave < b.leave ? 1 : -1));
       leave.value = back.value = where.value = '';
       render();
+      window.dispatchEvent(new CustomEvent('ilr:calculator'));
     }
   });
   leave.addEventListener('change', () => { back.min = leave.value || '1990-01-01'; });

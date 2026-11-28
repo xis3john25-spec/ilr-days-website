@@ -1,0 +1,24 @@
+---
+// Private page. Not linked anywhere, hidden from search engines, and it shows
+// nothing without signing in: the data comes from the backend.
+import '../../styles/admin.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>ILR Days admin</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  </head>
+  <body>
+    <main id="admin"><noscript>Turn on JavaScript to use the dashboard.</noscript></main>
+    <div id="tip" role="status" hidden></div>
+    <script>
+      import '../../scripts/admin.js';
+    </script>
+  </body>
+</html>

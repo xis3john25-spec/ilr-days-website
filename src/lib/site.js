@@ -26,7 +26,8 @@ export const PRICES = {
 
 // The date the immigration facts on this site were last checked on GOV.UK.
 export const RULES_CHECKED = { iso: '2026-11-27', text: '27 November 2026' };
-export const UPDATED = RULES_CHECKED;
+// The date pages such as the privacy policy were last changed.
+export const UPDATED = { iso: '2026-11-28', text: '28 November 2026' };
 
 export const SOURCES = {
   continuous: {

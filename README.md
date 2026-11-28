@@ -40,6 +40,20 @@ The site is live at `https://ilr-days.vercel.app` (set in `astro.config.mjs`).
 With your own domain, set `PUBLIC_SITE_URL` to `https://yourdomain` in Vercel
 and update the two addresses in the app.
 
+## Admin dashboard
+
+Open `/admin/analytics`. The login and the data come from the backend
+(`ILR-Days-Backend`): `ADMIN_USERNAME` and `ADMIN_PASSWORD`. A short test
+password only works on your own computer; the live backend needs at least 12
+characters.
+
+To try it with made-up data:
+
+    cd ../ILR-Days-Backend && npm run demo      # http://localhost:4000
+    cd ../ILR-Days-Website && npm run dev       # http://localhost:4321/admin/analytics
+
+`middleware.js` runs on Vercel and counts AI and search crawlers.
+
 ## When Apple approves the app
 
 Set `live: true` in `APP_STORE` in `src/lib/site.js`.

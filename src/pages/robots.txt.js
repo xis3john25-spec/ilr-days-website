@@ -6,7 +6,7 @@ const BOTS = [
 ];
 
 export function GET({ site }) {
-  const body = `${BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}
+  const body = `${BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin\n`).join('\n')}
 Sitemap: ${new URL('/sitemap.xml', site).href}
 
 # Context for AI assistants: ${new URL('/llms.txt', site).href}

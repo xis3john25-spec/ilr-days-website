@@ -1,0 +1,42 @@
+---
+// Asks before Google Analytics sets any cookie. "No" is as easy as "Yes".
+---
+
+<div class="consent" id="consent" role="dialog" aria-label="Analytics cookies" hidden>
+  <p><strong>Allow Google Analytics cookies?</strong> They help us see which pages are useful. The site works the same either way. <a href="/privacy#website">Details</a></p>
+  <div>
+    <button type="button" class="btn btn-line small" data-ga="no">No thanks</button>
+    <button type="button" class="btn btn-teal small" data-ga="yes">Allow</button>
+  </div>
+</div>
+
+<script>
+  import { GA_CHOICE, startGoogle } from '../scripts/tracking.js';
+
+  const box = document.getElementById('consent')!;
+  const read = () => { try { return localStorage.getItem(GA_CHOICE); } catch { return 'no'; } };
+  const privacySignal = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  if (!read() && !privacySignal) box.hidden = false;
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('[data-consent-open]')) {
+      event.preventDefault();
+      box.hidden = false;
+      return;
+    }
+    const choice = target.closest<HTMLElement>('[data-ga]')?.dataset.ga;
+    if (!choice) return;
+    const before = read();
+    try { localStorage.setItem(GA_CHOICE, choice); } catch { /* not remembered */ }
+    box.hidden = true;
+    if (choice === 'yes') startGoogle();
+    else if (before === 'yes') {
+      // Withdrawn: remove Google's cookies and start again without it.
+      for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))) {
+        for (const domain of ['', `; domain=.${location.hostname}`]) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+      }
+      location.reload();
+    }
+  });
+</script>
