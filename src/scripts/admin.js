@@ -40,6 +40,11 @@ function country(code) {
   try { return regions.of(code) || code; } catch { return code; }
 }
 
+const tongues = new Intl.DisplayNames(['en'], { type: 'language' });
+function languageName(code) {
+  try { return code === 'unknown' ? 'Unknown' : tongues.of(code) || code; } catch { return code; }
+}
+
 /* ---------- server ---------- */
 async function call(path, options = {}) {
   let res;
@@ -210,7 +215,8 @@ const TABS = {
         card('Cities', 'Approximate, from the connection', bars(u.cities, { label: (i) => i.key })),
         card('Visa route', null, bars(u.routes)), card('Plan', null, bars(u.premium)), card('Sign in', null, bars(u.signIn)),
         card('Trips saved', 'How many trips each user has', bars(u.trips)), card('App version', null, bars(u.appVersions, { label: (i) => i.key })),
-        card('iOS version', null, bars(u.osVersions, { label: (i) => i.key })), card('Phone language', null, bars(u.languages, { label: (i) => i.key })),
+        card('iOS version', null, bars(u.osVersions, { label: (i) => i.key })), card('Phone language', 'Set on their iPhone', bars(u.languages, { label: (i) => i.key })),
+        card('App language', 'The language the app is shown in', bars(u.appLanguages, { label: (i) => languageName(i.key) })),
       ),
     ];
   },
@@ -286,7 +292,7 @@ const TABS = {
       h('p', { class: 'note' }, 'The latest app installs. Each is anonymous: no name or email. Choose one to see what they did.'),
       state.journey ? card(`Journey of ${state.journey.id.slice(-8)}`, 'Newest first', table(['Time', 'Action', 'Details'],
         state.journey.events.map((e) => [when(e.ts), words(e.name), Object.entries(e.props || {}).map(([k, v]) => `${k}: ${words(v)}`).join(', ') || '-']))) : null,
-      card('Users', null, table(['User', 'First seen', 'Last seen', 'Place', 'Route', 'Plan', 'Sign in', 'iOS', 'App'],
+      card('Users', null, table(['User', 'First seen', 'Last seen', 'Place', 'Language', 'Route', 'Plan', 'Sign in', 'iOS', 'App'],
         rows.map((u) => [
           h('button', {
             class: 'link', type: 'button',
@@ -299,6 +305,7 @@ const TABS = {
             },
           }, u.id.slice(-8)),
           when(u.firstSeen), when(u.lastSeen), [u.city, country(u.country)].filter(Boolean).join(', '),
+          languageName(u.traits?.language || 'unknown'),
           words(u.traits?.route), words(u.traits?.premium), words(u.traits?.signIn ?? u.traits?.signin), u.osVersion || '-', u.appVersion || '-',
         ]))),
     ];
