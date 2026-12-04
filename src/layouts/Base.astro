@@ -9,7 +9,7 @@ import { SITE, APP_STORE, PRICES } from '../lib/site';
 const { title, description = SITE.description, schema = [], crumbs = [], dark = false, noindex = false } = Astro.props;
 // The home page is built as index.html but lives at "/".
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
-const base = Astro.site ?? new URL('https://ilr-days.vercel.app');
+const base = Astro.site ?? new URL('https://ilrdays.com');
 const url = (p) => new URL(p, base).href;
 const canonical = url(path);
 

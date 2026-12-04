@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// The live address. When you buy a domain, set PUBLIC_SITE_URL in Vercel (or
-// change it here) and every canonical link, sitemap and llms.txt follows it.
-const site = process.env.PUBLIC_SITE_URL || 'https://ilr-days.vercel.app';
+// The live address. Set PUBLIC_SITE_URL in Vercel to override it, and every
+// canonical link, sitemap and llms.txt follows it.
+const site = process.env.PUBLIC_SITE_URL || 'https://ilrdays.com';
 
 export default defineConfig({
   site,

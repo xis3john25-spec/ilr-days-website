@@ -25,7 +25,7 @@ calculator, guides, and the pages Apple needs.
 
 ## Live address, search engines and links
 
-The site is live at `https://ilr-days.vercel.app` (set in `astro.config.mjs`).
+The site is live at `https://ilrdays.com` (set in `astro.config.mjs`).
 
 1. Add the site to Google Search Console and Bing Webmaster Tools and submit
    `/sitemap.xml`. Bing matters because ChatGPT search uses its results.
@@ -37,8 +37,8 @@ The site is live at `https://ilr-days.vercel.app` (set in `astro.config.mjs`).
    in the description.
 4. In Google Cloud (OAuth consent screen) add the home page, privacy and terms.
 
-With your own domain, set `PUBLIC_SITE_URL` to `https://yourdomain` in Vercel
-and update the two addresses in the app.
+The old `ilr-days.vercel.app` address redirects here (see `vercel.json`), so
+links in app builds made before the move keep working.
 
 ## Admin dashboard
 
