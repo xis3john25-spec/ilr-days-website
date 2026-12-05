@@ -1,0 +1,35 @@
+---
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide slug="plan-a-trip-180-day-rule" sources={['continuous']}>
+  <div class="answer">
+    <p><strong>Short answer:</strong> add the planned trip to your past trips, then check every 12-month period that touches it. If any one of them goes over 180 whole days, the trip does not fit.</p>
+  </div>
+
+  <h2>Worked example</h2>
+  <p>You were away from 1 March 2026 to 1 June 2026, which is 91 whole days. You want to leave again on 1 December 2026.</p>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Return date of second trip</th><th>Second trip</th><th>Highest 12-month total</th><th>Result</th></tr>
+      <tr><td>1 March 2027</td><td>89 days</td><td>180</td><td>At the limit, not over</td></tr>
+      <tr><td>2 March 2027</td><td>90 days</td><td>181</td><td>Over the limit</td></tr>
+    </table>
+  </div>
+  <p>One day changes the answer. A return that leaves no spare days is risky: a delayed flight could matter.</p>
+
+  <h2>How to check your own trip</h2>
+  <ol>
+    <li>Open the <a href="/calculator">free calculator</a> and add your past trips.</li>
+    <li>Add the planned trip with its departure and return dates.</li>
+    <li>Look at the highest total in any 12 months.</li>
+    <li>If it is close to 180, shorten the trip or move it later, and check again.</li>
+  </ol>
+
+  <h2>Remember</h2>
+  <ul>
+    <li>Check citizenship limits too if you plan to naturalise: <a href="/guides/citizenship-absence-limit">450, 270 and 90 days</a>.</li>
+    <li>Your visa can have other conditions besides absences.</li>
+    <li>Do not plan on an <a href="/guides/over-180-days-outside-uk">exception</a> applying.</li>
+  </ul>
+</Guide>

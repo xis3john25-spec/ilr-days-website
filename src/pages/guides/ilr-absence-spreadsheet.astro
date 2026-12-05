@@ -1,0 +1,41 @@
+---
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide slug="ilr-absence-spreadsheet" sources={['continuous']}>
+  <div class="answer">
+    <p><strong>Short answer:</strong> use one row per trip, count days as <em>return date minus departure date minus 1</em>, and check the 365-day period ending on each trip. The formula below does that.</p>
+  </div>
+
+  <p><a class="btn btn-sun" href="/ilr-travel-history-template.csv" download>Download the free CSV template</a></p>
+
+  <h2>Columns</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Column</th><th>What goes in it</th></tr>
+      <tr><td>A</td><td>Destination</td></tr>
+      <tr><td>B</td><td>Date you left the UK</td></tr>
+      <tr><td>C</td><td>Date you returned</td></tr>
+      <tr><td>D</td><td>Whole days away (formula)</td></tr>
+      <tr><td>E</td><td>Days away in the 365 days up to the end of this trip (formula)</td></tr>
+    </table>
+  </div>
+
+  <h2>Formula for column D (row 2)</h2>
+  <pre style="overflow-x:auto"><code>=IF(C2="","",MAX(0,C2-B2-1))</code></pre>
+
+  <h2>Formula for column E (row 2)</h2>
+  <pre style="overflow-x:auto"><code>=IF(C2="","",SUMPRODUCT(((($C$2:$C$200-1)-(($C$2:$C$200-1)&gt;(C2-1))*(($C$2:$C$200-1)-(C2-1)))-(($B$2:$B$200+1)+(($B$2:$B$200+1)&lt;(C2-365))*((C2-365)-($B$2:$B$200+1)))+1&gt;0)*((($C$2:$C$200-1)-(($C$2:$C$200-1)&gt;(C2-1))*(($C$2:$C$200-1)-(C2-1)))-(($B$2:$B$200+1)+(($B$2:$B$200+1)&lt;(C2-365))*((C2-365)-($B$2:$B$200+1)))+1)))</code></pre>
+  <p>Copy both formulas down. Then look at the largest number in column E: that is your highest total in any 12 months.</p>
+
+  <h2>Rules for using it</h2>
+  <ul>
+    <li>Enter real dates, not text. If a formula shows an error, check the date format.</li>
+    <li>Trips must not overlap, or days are counted twice.</li>
+    <li>It covers rows 2 to 200 and trips that have both dates.</li>
+    <li>It does not apply <a href="/guides/over-180-days-outside-uk">exceptions</a>, or the different treatment of <a href="/guides/180-day-rule">permission granted before 11 January 2018</a>.</li>
+  </ul>
+
+  <h2>Check the result</h2>
+  <p>Put the same dates into the <a href="/calculator">free calculator</a>. If the two totals differ, look for a typing mistake before relying on either.</p>
+</Guide>

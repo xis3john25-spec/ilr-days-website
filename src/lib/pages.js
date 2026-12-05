@@ -6,7 +6,7 @@ export const PAGES = [
   { path: '/calculator', title: 'Free ILR absence calculator', description: 'Check the 180-day rule and citizenship absence limits in the browser.' },
   { path: '/pricing', title: 'Pricing', description: 'Free and Premium plans, free trial, restore and cancellation.' },
   { path: '/guides', title: 'Guides', description: 'All guides.' },
-  ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, title: g.title, description: g.description })),
+  ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, title: g.title, description: g.description, lastmod: g.checked?.iso })),
   { path: '/about', title: 'About and how we count', description: 'Counting method and who runs ILR Days.' },
   { path: '/support', title: 'Support', description: 'Help and contact details.' },
   { path: '/privacy', title: 'Privacy policy', description: 'What data is handled and how to delete it.' },

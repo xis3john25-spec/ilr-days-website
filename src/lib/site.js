@@ -29,6 +29,12 @@ export const RULES_CHECKED = { iso: '2026-11-27', text: '27 November 2026' };
 // The date pages such as the privacy policy were last changed.
 export const UPDATED = { iso: '2026-11-28', text: '28 November 2026' };
 
+export const GUIDE_GROUPS = [
+  ['ilr', 'ILR and the 180-day rule'],
+  ['track', 'Tracking and travel history'],
+  ['citizenship', 'British citizenship'],
+];
+
 export const SOURCES = {
   continuous: {
     title: 'Immigration Rules: Appendix Continuous Residence',
@@ -54,6 +60,22 @@ export const SOURCES = {
     title: 'GOV.UK: Form AN guidance (naturalisation)',
     url: 'https://www.gov.uk/government/publications/form-an-guidance/form-an-guidance-accessible',
   },
+  longres: {
+    title: 'Immigration Rules: Appendix Long Residence',
+    url: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-long-residence',
+  },
+  appfm: {
+    title: 'Immigration Rules: Appendix FM (family members)',
+    url: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members',
+  },
+  skilledTime: {
+    title: 'GOV.UK: Skilled Worker settlement, time in the UK',
+    url: 'https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa/time-uk',
+  },
+  sar: {
+    title: 'GOV.UK: Request personal information held by UK Visas and Immigration',
+    url: 'https://www.gov.uk/government/publications/request-copies-of-your-personal-immigration-and-borders-information/request-personal-information-held-by-uk-visas-and-immigration',
+  },
   earned: {
     title: 'GOV.UK: A Fairer Pathway to Settlement, government response',
     url: 'https://www.gov.uk/government/consultations/earned-settlement/outcome/a-fairer-pathway-to-settlement-government-response-to-the-consultation',
@@ -63,27 +85,123 @@ export const SOURCES = {
 export const GUIDES = [
   {
     slug: '180-day-rule',
+    group: 'ilr',
     title: 'The ILR 180-day rule explained',
     description: 'How the limit of 180 days outside the UK in any 12 months works for ILR, with an example, exceptions and official sources.',
   },
   {
     slug: 'how-to-count-days-outside-uk',
+    group: 'ilr',
     title: 'How to count your days outside the UK',
     description: 'Do the days you leave and return count? How to count absences, rolling 12-month periods and worked examples.',
   },
   {
     slug: 'citizenship-absence-limit',
+    group: 'citizenship',
     title: 'British citizenship absence limits: 450, 270 and 90 days',
     description: 'The absence limits for British citizenship by naturalisation, for people with ILR and for spouses of British citizens.',
   },
   {
     slug: 'find-past-travel-dates',
+    group: 'track',
     title: 'How to find your old travel dates for ILR',
     description: 'Practical places to look when you cannot remember when you left or returned to the UK.',
   },
   {
     slug: 'earned-settlement',
+    group: 'ilr',
     title: 'Earned settlement: the planned 10-year route to ILR',
     description: 'What the government has said about moving the starting point for settlement to 10 years, and who may keep 5 years.',
+  },
+  {
+    slug: 'how-to-track-days-outside-uk',
+    group: 'track',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'How to track your days outside the UK for ILR',
+    description: 'Four ways to keep an ILR absence record: notes, a spreadsheet, a web calculator or an app, and what to write down for every trip.',
+  },
+  {
+    slug: 'ilr-absence-spreadsheet',
+    group: 'track',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'ILR absence spreadsheet: Excel formulas and free template',
+    description: 'Set up an ILR absence tracker in Excel or Google Sheets, with a tested rolling 12-month formula and a free CSV template.',
+  },
+  {
+    slug: 'ilr-travel-history-template',
+    group: 'track',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'ILR travel history: what to record, with a template',
+    description: 'How to lay out your travel history for ILR, which evidence helps, and an example employer absence letter.',
+  },
+  {
+    slug: 'home-office-travel-history-request',
+    group: 'track',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'How to request your travel history from the Home Office',
+    description: 'Make a free subject access request to UK Visas and Immigration: where to send it, the ID needed, response time and limits.',
+  },
+  {
+    slug: 'when-can-i-apply-for-ilr',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'When can I apply for ILR? The 28-day rule',
+    description: 'How to work out your earliest ILR application date, with an example of applying 28 days before 5 years.',
+  },
+  {
+    slug: 'plan-a-trip-180-day-rule',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'Can I take this trip without breaking the 180-day rule?',
+    description: 'How to check a planned trip against the ILR 180-day limit before you book, with a worked example to the day.',
+  },
+  {
+    slug: 'over-180-days-outside-uk',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'Over 180 days outside the UK: what it means for ILR',
+    description: 'What breaking the 180-day limit does to continuous residence, which absences may not count, and what to do next.',
+  },
+  {
+    slug: 'spouse-visa-ilr-absences',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'Spouse visa absences and ILR: is there a 180-day limit?',
+    description: 'What Appendix FM says about time outside the UK on the 5-year partner route, and why your trips still matter.',
+  },
+  {
+    slug: 'dependant-visa-180-day-rule',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'Does the 180-day rule apply to dependants?',
+    description: 'How absences are treated for partners and children applying for settlement as dependants, and the two exceptions.',
+  },
+  {
+    slug: 'bno-visa-ilr-absences',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'BN(O) visa settlement: absence rules and application date',
+    description: 'The 5-year period, the 180-day limit and the 28-day rule for settlement on a British National (Overseas) visa.',
+  },
+  {
+    slug: 'long-residence-absences',
+    group: 'ilr',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: '10-year long residence: absence limits',
+    description: 'The 180-day limit and the older 184 and 548-day limits for the 10-year long residence route.',
+  },
+  {
+    slug: 'citizenship-over-450-days',
+    group: 'citizenship',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'Over 450 days outside the UK: can you still get citizenship?',
+    description: 'The absence figures the Home Office guidance says may be disregarded for British citizenship, and the conditions.',
+  },
+  {
+    slug: 'citizenship-5-year-presence-date',
+    group: 'citizenship',
+    checked: { iso: '2026-12-05', text: '5 December 2026' },
+    title: 'Citizenship: were you in the UK exactly 5 years ago?',
+    description: 'The physical presence rule for naturalisation, how to find the date that is checked, and how to choose when to apply.',
   },
 ];

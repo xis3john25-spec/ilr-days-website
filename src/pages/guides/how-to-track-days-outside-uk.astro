@@ -1,0 +1,42 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { APP_STORE } from '../../lib/site';
+---
+
+<Guide slug="how-to-track-days-outside-uk" sources={['continuous', 'formAn']}>
+  <div class="answer">
+    <p><strong>Short answer:</strong> write down the date you left and the date you returned for every trip, then check the highest total in any 12-month period. Do it after each trip, not just before you apply.</p>
+  </div>
+
+  <h2>What to write down for every trip</h2>
+  <ul>
+    <li>the date you left the UK and the date you came back;</li>
+    <li>the country you visited;</li>
+    <li>the reason (holiday, work, family, emergency);</li>
+    <li>where the proof is, such as a boarding pass or booking email.</li>
+  </ul>
+
+  <h2>Four ways to keep the record</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Method</th><th>Good for</th><th>Weak point</th></tr>
+      <tr><td>Notes app or notebook</td><td>Writing a trip down quickly</td><td>You must do every count by hand</td></tr>
+      <tr><td><a href="/guides/ilr-absence-spreadsheet">Spreadsheet</a></td><td>Full control and your own copy</td><td>A wrong formula gives a wrong total</td></tr>
+      <tr><td><a href="/calculator">Web calculator</a></td><td>A quick free check of your dates</td><td>Not a reminder system</td></tr>
+      <tr><td>ILR Days iPhone app</td><td>Keeping trips on your phone with automatic counts</td><td>iPhone only{APP_STORE.live ? '' : ', and not yet released (coming soon)'}</td></tr>
+    </table>
+  </div>
+
+  <h2>What to check each time</h2>
+  <ol>
+    <li>The highest number of days away in any 12 months. For many work routes the limit is 180. See <a href="/guides/180-day-rule">the 180-day rule</a>.</li>
+    <li>Days away in the last 12 months and last 5 years, if you plan to apply for <a href="/guides/citizenship-absence-limit">citizenship</a>.</li>
+    <li>Whether your next booked trip still fits. See <a href="/guides/plan-a-trip-180-day-rule">how to check a planned trip</a>.</li>
+  </ol>
+
+  <h2>Common questions</h2>
+  <h3>Do the travel days count?</h3>
+  <p>The citizenship guidance counts whole days only, so the days you leave and return are not absences. ILR Days uses the same method for its counts. See <a href="/guides/how-to-count-days-outside-uk">how to count your days</a>.</p>
+  <h3>I have not been keeping a record. What now?</h3>
+  <p>Start with <a href="/guides/find-past-travel-dates">places to find old travel dates</a>, including a <a href="/guides/home-office-travel-history-request">request to the Home Office</a>.</p>
+</Guide>

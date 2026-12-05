@@ -4,13 +4,18 @@ import { GUIDES, RULES_CHECKED, SOURCES, SITE } from '../lib/site';
 
 const { slug, sources = [] } = Astro.props;
 const guide = GUIDES.find((g) => g.slug === slug);
+const checked = guide.checked || RULES_CHECKED;
+const same = GUIDES.filter((g) => g.slug !== slug && g.group === guide.group);
+const at = GUIDES.filter((g) => g.group === guide.group).findIndex((g) => g.slug === slug);
+// Start after this guide so every guide in the group receives links.
+const more = [...same.slice(at), ...same.slice(0, at)].slice(0, 5);
 const url = new URL(`/guides/${slug}`, Astro.site).href;
 const schema = [{
   '@type': 'Article',
   headline: guide.title,
   description: guide.description,
-  datePublished: RULES_CHECKED.iso,
-  dateModified: RULES_CHECKED.iso,
+  datePublished: checked.iso,
+  dateModified: checked.iso,
   mainEntityOfPage: url,
   author: { '@type': 'Organization', name: SITE.name },
   publisher: { '@type': 'Organization', name: SITE.name },
@@ -24,7 +29,7 @@ const schema = [{
   title={`${guide.title} | ILR Days`}
   heading={guide.title}
   description={guide.description}
-  intro={`Checked against official sources on ${RULES_CHECKED.text}. General information, not legal advice.`}
+  intro={`Checked against official sources on ${checked.text}. General information, not legal advice.`}
   crumbs={[['Guides', '/guides'], [guide.title, `/guides/${slug}`]]}
   schema={schema}
 >
@@ -45,6 +50,7 @@ const schema = [{
 
   <h2>More guides</h2>
   <ul class="linklist" style="padding-left: 0">
-    {GUIDES.filter((g) => g.slug !== slug).map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}</a></li>)}
+    {more.map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}</a></li>)}
+    <li><a href="/guides">All guides</a></li>
   </ul>
 </Doc>

@@ -1,6 +1,6 @@
 ---
 import Doc from '../../layouts/Doc.astro';
-import { GUIDES } from '../../lib/site';
+import { GUIDES, GUIDE_GROUPS } from '../../lib/site';
 ---
 
 <Doc
@@ -10,7 +10,12 @@ import { GUIDES } from '../../lib/site';
   intro="Plain-English answers about days outside the UK, with links to the official rules."
   crumbs={[['Guides', '/guides']]}
 >
-  <ul class="linklist" style="padding-left: 0">
-    {GUIDES.map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}<span>{g.description}</span></a></li>)}
-  </ul>
+  {GUIDE_GROUPS.map(([id, name]) => (
+    <Fragment>
+      <h2>{name}</h2>
+      <ul class="linklist" style="padding-left: 0">
+        {GUIDES.filter((g) => g.group === id).map((g) => <li><a href={`/guides/${g.slug}`}>{g.title}<span>{g.description}</span></a></li>)}
+      </ul>
+    </Fragment>
+  ))}
 </Doc>

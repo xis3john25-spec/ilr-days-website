@@ -46,6 +46,8 @@ export function full(site) {
 - Citizenship with ILR: no more than 450 days away in the 5 years before applying and 90 in the last 12 months; ILR normally held for 12 months.
 - Citizenship as spouse of a British citizen: no more than 270 days away in 3 years and 90 in the last 12 months.
 - Citizenship guidance: only whole days count; the dates of leaving and entering the UK are not absences.
+- Spouse or partner ILR under Appendix FM (5-year route): the settlement paragraphs read on 5 December 2026 state a 5-year continuous residence requirement and no fixed day limit on absences.
+- Citizenship absences above 450 days (270 for the spouse route) may be disregarded in some cases; the Form AN guidance gives 480 (300) as normally disregarded when all other requirements are met.
 - Earned settlement (government response, November 2026): the starting point is to move to 10 years, with shorter routes for some people. No start date was confirmed when checked.
 
 ## Sources
