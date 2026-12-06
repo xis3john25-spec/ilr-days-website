@@ -1,5 +1,6 @@
 ---
 import Doc from './Doc.astro';
+import StoreButton from '../components/StoreButton.astro';
 import { GUIDES, RULES_CHECKED, SOURCES, SITE } from '../lib/site';
 
 const { slug, sources = [] } = Astro.props;
@@ -43,9 +44,9 @@ const schema = [{
   )}
 
   <div class="cta-box">
-    <h3>Check your own dates</h3>
-    <p>Add your trips to the free calculator. Nothing is sent anywhere.</p>
-    <a class="btn btn-sun" href="/calculator">Open the calculator</a>
+    <h3>Keep this record in the ILR Days app</h3>
+    <p>ILR Days keeps your trips on your iPhone and counts the 180-day and citizenship limits for you. Free to use, no account needed.</p>
+    <StoreButton primary />
   </div>
 
   <h2>More guides</h2>

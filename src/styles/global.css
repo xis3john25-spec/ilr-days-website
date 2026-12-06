@@ -57,6 +57,8 @@ header nav a:hover, header nav a[aria-current] { opacity: 1; text-decoration: un
 .btn-teal { background: var(--teal); color: #fff; }
 .btn-line { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
 .store { display: inline-flex; align-items: center; gap: 12px; padding: 9px 22px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.28); color: #fff; text-decoration: none; background: rgba(255,255,255,.06); }
+.store.primary { background: #fff; color: #08182b; border-color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); font-weight: 600; }
+.store.primary:hover { transform: translateY(-1px); }
 .store small { display: block; font-size: .7rem; opacity: .75; line-height: 1.2; }
 .store strong { display: block; font-size: 1.05rem; line-height: 1.25; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }

@@ -22,8 +22,7 @@ import { APP_STORE } from '../../lib/site';
       <tr><th>Method</th><th>Good for</th><th>Weak point</th></tr>
       <tr><td>Notes app or notebook</td><td>Writing a trip down quickly</td><td>You must do every count by hand</td></tr>
       <tr><td><a href="/guides/ilr-absence-spreadsheet">Spreadsheet</a></td><td>Full control and your own copy</td><td>A wrong formula gives a wrong total</td></tr>
-      <tr><td><a href="/calculator">Web calculator</a></td><td>A quick free check of your dates</td><td>Not a reminder system</td></tr>
-      <tr><td>ILR Days iPhone app</td><td>Keeping trips on your phone with automatic counts</td><td>iPhone only{APP_STORE.live ? '' : ', and not yet released (coming soon)'}</td></tr>
+      <tr><td>{APP_STORE.live ? <a href={APP_STORE.url} rel="noopener">ILR Days iPhone app</a> : 'ILR Days iPhone app'}</td><td>Keeping trips on your phone with automatic counts</td><td>iPhone only{APP_STORE.live ? '' : ', and not yet released (coming soon)'}</td></tr>
     </table>
   </div>
 

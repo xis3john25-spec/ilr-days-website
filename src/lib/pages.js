@@ -3,7 +3,7 @@ import { GUIDES } from './site';
 // Every indexable page. Used by the sitemap and llms.txt.
 export const PAGES = [
   { path: '/', title: 'Home', description: 'What ILR Days does, features, prices and questions.' },
-  { path: '/calculator', title: 'Free ILR absence calculator', description: 'Check the 180-day rule and citizenship absence limits in the browser.' },
+  { path: '/calculator', title: 'Basic ILR absence calculator', description: 'A basic browser version of the absence count. The ILR Days app keeps your trips and does more.' },
   { path: '/pricing', title: 'Pricing', description: 'Free and Premium plans, free trial, restore and cancellation.' },
   { path: '/guides', title: 'Guides', description: 'All guides.' },
   ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, title: g.title, description: g.description, lastmod: g.checked?.iso })),

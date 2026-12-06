@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import { APP_STORE } from '../../lib/site';
 ---
 
 <Guide slug="when-can-i-apply-for-ilr" sources={['continuous', 'skilled', 'bno']}>
@@ -15,7 +16,7 @@ import Guide from '../../layouts/Guide.astro';
       <tr><th>28 days earlier</th><td>10 February 2027</td></tr>
     </table>
   </div>
-  <p>The <a href="/calculator">calculator</a> works out this date from your start date.</p>
+  <p>The <a href={APP_STORE.url} rel="noopener">ILR Days app</a> works out this date from your start date.</p>
 
   <h2>Which start date?</h2>
   <p>This depends on your route and your permissions. Time on some visas counts and time on others does not. For example, on the Skilled Worker route you cannot include time spent as a partner or child dependant. Check the guidance for your route before relying on a date.</p>

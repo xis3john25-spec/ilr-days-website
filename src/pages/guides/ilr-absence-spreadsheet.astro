@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import { APP_STORE } from '../../lib/site';
 ---
 
 <Guide slug="ilr-absence-spreadsheet" sources={['continuous']}>
@@ -37,5 +38,5 @@ import Guide from '../../layouts/Guide.astro';
   </ul>
 
   <h2>Check the result</h2>
-  <p>Put the same dates into the <a href="/calculator">free calculator</a>. If the two totals differ, look for a typing mistake before relying on either.</p>
+  <p>Put the same dates into the <a href={APP_STORE.url} rel="noopener">ILR Days app</a>. If the two totals differ, look for a typing mistake before relying on either.</p>
 </Guide>

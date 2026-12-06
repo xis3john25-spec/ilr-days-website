@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import { APP_STORE } from '../../lib/site';
 ---
 
 <Guide slug="bno-visa-ilr-absences" sources={['bno', 'continuous']}>
@@ -25,5 +26,5 @@ import Guide from '../../layouts/Guide.astro';
   <p>GOV.UK says not to travel outside the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision. English and Life in the UK requirements apply to many adults.</p>
 
   <h2>Check your dates</h2>
-  <p>Choose your start date and add your trips in the <a href="/calculator">free calculator</a>.</p>
+  <p>Choose your start date and add your trips in the <a href={APP_STORE.url} rel="noopener">ILR Days app</a>. It counts the days for you and keeps them on your iPhone.</p>
 </Guide>

@@ -11,11 +11,10 @@ export const SITE = {
   phoneLink: '+919056653906',
 };
 
-// Change `live` to true once Apple approves the app. The buttons then link to
-// the App Store.
+// The app is live on the App Store (approved December 2026). The buttons link to the UK listing.
 export const APP_STORE = {
-  live: false,
-  url: 'https://apps.apple.com/app/id6839947098',
+  live: true,
+  url: 'https://apps.apple.com/gb/app/ilr-days-uk-visa-tracker/id6839947098',
 };
 
 export const PRICES = {

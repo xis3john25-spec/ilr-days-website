@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import { APP_STORE } from '../../lib/site';
 ---
 
 <Guide slug="plan-a-trip-180-day-rule" sources={['continuous']}>
@@ -20,7 +21,7 @@ import Guide from '../../layouts/Guide.astro';
 
   <h2>How to check your own trip</h2>
   <ol>
-    <li>Open the <a href="/calculator">free calculator</a> and add your past trips.</li>
+    <li>Open the <a href={APP_STORE.url} rel="noopener">ILR Days app</a> and add your past trips.</li>
     <li>Add the planned trip with its departure and return dates.</li>
     <li>Look at the highest total in any 12 months.</li>
     <li>If it is close to 180, shorten the trip or move it later, and check again.</li>

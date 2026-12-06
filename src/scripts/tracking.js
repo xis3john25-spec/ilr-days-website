@@ -89,5 +89,5 @@ window.addEventListener('ilr:calculator', () => {
   track('calculator_used');
 });
 document.addEventListener('click', (e) => {
-  if (e.target.closest?.('a.store')) track('store_click');
+  if (e.target.closest?.('a.store, a[data-store]')) track('store_click');
 });

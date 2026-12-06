@@ -1,5 +1,5 @@
 ---
-import { SITE, GUIDES } from '../lib/site';
+import { SITE, GUIDES, APP_STORE } from '../lib/site';
 ---
 
 <footer class="site">
@@ -12,7 +12,7 @@ import { SITE, GUIDES } from '../lib/site';
     <nav aria-label="Product">
       <h2>Product</h2>
       <a href="/">Home</a>
-      <a href="/calculator">Free absence calculator</a>
+      <a href={APP_STORE.url} data-store rel="noopener">Download on the App Store</a>
       <a href="/pricing">Pricing</a>
       <a href="/about">About</a>
     </nav>
@@ -26,6 +26,7 @@ import { SITE, GUIDES } from '../lib/site';
       <a href="/privacy">Privacy policy</a>
       <a href="/terms">Terms of use</a>
       <a href="/delete-account">Delete your account</a>
+      <a href="/calculator">Basic web calculator</a>
       <a href="#" data-consent-open>Cookie choices</a>
     </nav>
   </div>

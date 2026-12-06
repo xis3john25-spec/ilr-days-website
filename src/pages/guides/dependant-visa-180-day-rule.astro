@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import { APP_STORE } from '../../lib/site';
 ---
 
 <Guide slug="dependant-visa-180-day-rule" sources={['continuous', 'skilledTime']}>
@@ -24,5 +25,5 @@ import Guide from '../../layouts/Guide.astro';
   <p>If you later become a main Skilled Worker applicant, GOV.UK says you cannot include time spent in the UK as a dependant towards that settlement period.</p>
 
   <h2>Check your dates</h2>
-  <p>Use the <a href="/calculator">calculator</a> for each person, then <a href="/guides/ilr-travel-history-template">keep a written history</a>.</p>
+  <p>Count each person's trips separately, for example in the <a href={APP_STORE.url} rel="noopener">ILR Days app</a>, then <a href="/guides/ilr-travel-history-template">keep a written history</a>.</p>
 </Guide>

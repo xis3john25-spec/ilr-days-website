@@ -1,7 +1,6 @@
 ---
-import { SITE } from '../lib/site';
+import { SITE, APP_STORE } from '../lib/site';
 const links = [
-  ['/calculator', 'Calculator'],
   ['/guides', 'Guides'],
   ['/pricing', 'Pricing'],
   ['/support', 'Support'],
@@ -15,6 +14,6 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
     <nav aria-label="Main">
       {links.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="btn btn-sun small" href="/calculator">Check my days</a>
+    <a class="btn btn-sun small" href={APP_STORE.live ? APP_STORE.url : '/'} data-store rel="noopener">Get the app</a>
   </div>
 </header>

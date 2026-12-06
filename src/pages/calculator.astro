@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import StoreButton from '../components/StoreButton.astro';
 import { faqSchema } from '../lib/schema';
 import { RULES_CHECKED, SOURCES } from '../lib/site';
 
@@ -30,12 +31,19 @@ const faqs = [
 >
   <div class="page-head">
     <div class="wrap">
-      <h1>ILR absence calculator</h1>
+      <h1>Basic ILR absence calculator</h1>
       <p>Add your trips to check the 180-day rule and citizenship limits. Free, no sign-up, and your dates stay in your browser.</p>
     </div>
   </div>
 
   <section style="padding-top: 24px">
+    <div class="wrap">
+      <div class="cta-box" style="margin-top: 0">
+        <h3>Use the ILR Days app instead</h3>
+        <p>This page forgets nothing you type, but it only runs in this browser. The app keeps your trips on your iPhone, counts every 12-month period for you, shows your ILR countdown and lets you test a trip before you book.</p>
+        <StoreButton primary />
+      </div>
+    </div>
     <div class="wrap calc">
       <div class="panel">
         <h2>1. Your trips</h2>
@@ -78,7 +86,7 @@ const faqs = [
       <div class="cta-box">
         <h3>Keep the record on your iPhone</h3>
         <p>ILR Days keeps your trips, counts down to your ILR date and lets you test a trip before you book.</p>
-        <a class="btn btn-sun" href="/">See the app</a>
+        <StoreButton primary />
       </div>
     </div>
   </section>
