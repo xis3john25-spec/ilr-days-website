@@ -6,7 +6,7 @@ export const SITE = {
     'ILR Days is an iPhone app that counts your days outside the UK for Indefinite Leave to Remain (ILR) and British citizenship.',
   owner: 'John',
   country: 'India',
-  email: 'johnny90566@gmail.com',
+  email: 'support@ilrdays.com',
   phone: '+91 90566 53906',
   phoneLink: '+919056653906',
 };
