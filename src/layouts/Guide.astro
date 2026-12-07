@@ -1,7 +1,7 @@
 ---
 import Doc from './Doc.astro';
 import StoreButton from '../components/StoreButton.astro';
-import { GUIDES, RULES_CHECKED, SOURCES, SITE } from '../lib/site';
+import { APP_STORE, GUIDES, RULES_CHECKED, SOURCES, SITE } from '../lib/site';
 
 const { slug, sources = [] } = Astro.props;
 const guide = GUIDES.find((g) => g.slug === slug);
@@ -34,6 +34,8 @@ const schema = [{
   crumbs={[['Guides', '/guides'], [guide.title, `/guides/${slug}`]]}
   schema={schema}
 >
+  <p class="app-line"><strong>Count your days automatically:</strong> <a href={APP_STORE.url} data-store rel="noopener">download the ILR Days app for iPhone</a>. Free to start, no account needed.</p>
+
   <slot />
 
   {sources.length > 0 && (
