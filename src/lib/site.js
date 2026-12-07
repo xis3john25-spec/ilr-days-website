@@ -75,6 +75,18 @@ export const SOURCES = {
     title: 'GOV.UK: Request personal information held by UK Visas and Immigration',
     url: 'https://www.gov.uk/government/publications/request-copies-of-your-personal-immigration-and-borders-information/request-personal-information-held-by-uk-visas-and-immigration',
   },
+  returning: {
+    title: 'GOV.UK: Return to the UK if you had indefinite leave to remain',
+    url: 'https://www.gov.uk/returning-resident-visa',
+  },
+  evisa: {
+    title: 'GOV.UK: eVisas, access and use your online immigration status',
+    url: 'https://www.gov.uk/evisa',
+  },
+  global: {
+    title: 'GOV.UK: Global Talent visa',
+    url: 'https://www.gov.uk/global-talent',
+  },
   earned: {
     title: 'GOV.UK: A Fairer Pathway to Settlement, government response',
     url: 'https://www.gov.uk/government/consultations/earned-settlement/outcome/a-fairer-pathway-to-settlement-government-response-to-the-consultation',
@@ -202,5 +214,40 @@ export const GUIDES = [
     checked: { iso: '2026-12-05', text: '5 December 2026' },
     title: 'Citizenship: were you in the UK exactly 5 years ago?',
     description: 'The physical presence rule for naturalisation, how to find the date that is checked, and how to choose when to apply.',
+  },
+  {
+    slug: 'ilr-lapse-outside-uk',
+    group: 'ilr',
+    checked: { iso: '2026-12-07', text: '7 December 2026' },
+    title: 'How long can you stay outside the UK with ILR?',
+    description: 'When ILR lapses (more than 2 continuous years abroad), what the Returning Resident visa is, and how this differs from the 180-day rule.',
+  },
+  {
+    slug: 'travel-while-ilr-application-pending',
+    group: 'ilr',
+    checked: { iso: '2026-12-07', text: '7 December 2026' },
+    title: 'Can I travel while my ILR application is pending?',
+    description: 'What GOV.UK says about leaving the UK after applying for ILR on the Skilled Worker or Health and Care Worker route, and how to plan trips first.',
+  },
+  {
+    slug: 'health-care-worker-ilr-absences',
+    group: 'ilr',
+    checked: { iso: '2026-12-07', text: '7 December 2026' },
+    title: 'Health and Care Worker visa: ILR absence rules',
+    description: 'The 5-year period, the 180-day limit, the 28-day rule and what counts for ILR on a Health and Care Worker visa.',
+  },
+  {
+    slug: 'global-talent-ilr-absences',
+    group: 'ilr',
+    checked: { iso: '2026-12-07', text: '7 December 2026' },
+    title: 'Global Talent visa: ILR absences and the 180-day rule',
+    description: 'How the 180-day rule applies to Global Talent settlement, the 3 or 5-year timing and the research absences listed in the appendix.',
+  },
+  {
+    slug: 'travel-to-uk-with-ilr-evisa-brp',
+    group: 'ilr',
+    checked: { iso: '2026-12-07', text: '7 December 2026' },
+    title: 'Travelling to the UK with ILR: eVisa, share code and BRP',
+    description: 'What proof of status to show when you return to the UK with ILR, including an expired BRP or an old passport.',
   },
 ];
